@@ -17,6 +17,10 @@
   <script src="../assets/cnn24h-v1.js?v=model-picker-v2" defer></script>
   <link rel="stylesheet" href="../assets/verification-glossary-v1.css?v=1">
   <script src="../assets/verification-glossary-v1.js?v=1" defer></script>
+<!-- UNET_FULL_V1 assets BEGIN -->
+<link rel="stylesheet" href="../assets/unet-full-v1.css?v=unet-full-1">
+<script src="../assets/unet-full-v1.js?v=unet-full-1" defer></script>
+<!-- UNET_FULL_V1 assets END -->
 </head>
 <body data-page="comparison" data-site-root="../">
   <a class="skip" href="#main">Skip to main content</a>
@@ -142,6 +146,16 @@
           <p><strong>Score reductions.</strong> A positive reduction favors GNN-CSGD relative to ANN-CSGD. These are common-sample point estimates without confidence intervals.</p>
         </div></div></details>
       </section>
+<!-- UNET_FULL_V1 validation BEGIN -->
+<section class="panel unet-panel" id="unet-validation" aria-labelledby="unet-validation-title">
+  <div class="section-head"><h2 id="unet-validation-title">U-Net validation benchmark</h2><span class="badge">2024 validation</span></div>
+  <p class="section-intro">Results from the saved training reports. Lower CRPS is better. Compare architectures within the same accumulation duration.</p>
+  <div class="unet-table-wrap"><table class="unet-table"><thead><tr><th scope="col">Duration</th><th scope="col">U-Net CRPS (mm)</th><th scope="col">Matched CNN CRPS (mm)</th><th scope="col">U-Net CRPS reduction</th><th scope="col">Best epoch</th></tr></thead><tbody id="unet-validation-rows"></tbody></table></div>
+  <p id="unet-validation-status" role="status">Loading saved validation scores…</p>
+  <p class="note">These are validation point estimates used for model selection. They are separate from the forecast-date MRMS comparisons above. A completed map export does not establish forecast skill. U-Net has not yet been added to the observation-matched comparison selector.</p>
+  <a href="../index.html?model=unet#unet-maps">Open U-Net forecasts</a>
+</section>
+<!-- UNET_FULL_V1 validation END -->
     </div>
   </main>
   <footer class="footer"><div><span>Research product developed by Nasrin Attar under the supervision of Prof. Yu Zhang at The University of Texas at Arlington.</span></div></footer>

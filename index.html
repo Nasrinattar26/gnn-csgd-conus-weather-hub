@@ -6,12 +6,16 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Choose GNN-CSGD or CNN-CSGD precipitation forecasts and compare them with ANN-CSGD and raw HRRR against MRMS observations.">
-  <title>CONUS Weather Hub | GNN-CSGD &amp; CNN-CSGD</title>
+  <title>CONUS Weather Hub | GNN, CNN &amp; U-Net-CSGD</title>
   <link rel="stylesheet" href="assets/gnn-style.css?v=downloads35-1">
   <script src="assets/gnn-app.js?v=gnn-wpc-qpf-20260927-v1" defer></script>
 <link rel="stylesheet" href="./assets/cnn24h-v1.css?v=model-picker-v2">
   <link rel="stylesheet" href="./assets/cnn-full-v1.css?v=cnn-full-1">
-  <script src="./assets/cnn-full-app-v1.js?v=cnn-full-1" defer></script>
+  <!-- UNET_FULL_V1 assets BEGIN -->
+<link rel="stylesheet" href="./assets/unet-full-v1.css?v=unet-full-1">
+<script src="./assets/unet-full-v1.js?v=unet-full-1" defer></script>
+<!-- UNET_FULL_V1 assets END -->
+<script src="./assets/cnn-full-app-v1.js?v=cnn-full-1" defer></script>
   <script src="./assets/cnn24h-v1.js?v=model-picker-v2" defer></script>
 </head>
 <body data-page="forecasts" data-site-root="./">
@@ -57,7 +61,7 @@
       <div>
         <p class="eyebrow">HRRR-based probabilistic precipitation research</p>
         <h1>HRRR Neural Forecasts<span>CONUS Weather Hub</span></h1>
-        <p class="hero-description">Choose GNN-CSGD or CNN-CSGD to explore rainfall maps and probabilities. Compare both models with ANN-CSGD and raw HRRR using matched MRMS observations.</p>
+        <p class="hero-description">Explore GNN-CSGD, CNN-CSGD, and U-Net-CSGD rainfall forecasts. Observation-matched comparisons are available separately for the supported systems.</p>
         <div class="hero-actions">
           <span class="badge" data-weather-only="gnn" hidden id="status-badge" role="status">Loading published forecasts…</span>
           <a class="button" href="model-comparison/">Compare forecast systems</a>
@@ -86,6 +90,9 @@
 <a href="#method" data-weather-only="gnn" hidden>GNN method</a>
 <a href="#cnn24-forecast" data-weather-only="cnn" hidden>CNN maps &amp; downloads</a>
 <a href="model-comparison/#cnn24-comparison">02 &nbsp; Compare all models</a>
+<!-- UNET_FULL_V1 navigation BEGIN -->
+<a href="#unet-maps" data-weather-only="unet" hidden>U-Net maps, animations and downloads</a>
+<!-- UNET_FULL_V1 navigation END -->
 </nav>
       <div class="side-note" data-weather-only="gnn" hidden><span class="small-label">Forecast publication</span>
       <p id="publication-summary" role="status">Loading available GNN forecast cycles…</p>
@@ -101,10 +108,37 @@
 <span class="weather-model-tag">Graph neural network</span><strong>GNN-CSGD</strong><span>6-, 12- and 24-hour accumulations</span><small>Maps · animations · downloads</small></button>
 <button type="button" class="weather-model-choice" data-weather-model="cnn" aria-pressed="false" aria-controls="cnn24-forecast">
 <span class="weather-model-tag">Convolutional neural network</span><strong>CNN-CSGD</strong><span>24-hour accumulations</span><small>Research model · maps &amp; probabilities</small></button>
+<!-- UNET_FULL_V1 choice BEGIN -->
+<button type="button" class="weather-model-choice" data-unet-choice aria-pressed="false" aria-controls="unet-workspace"><span class="weather-model-tag">Encoder–decoder neural network</span><strong>U-Net-CSGD</strong><span>6-, 12-, and 24-hour accumulations</span><small>Maps · animations · downloads</small></button>
+<!-- UNET_FULL_V1 choice END -->
 </div><p id="weather-model-status" class="weather-model-status" role="status">Choose GNN-CSGD or CNN-CSGD above to open its forecasts.</p>
 <a class="weather-compare-link" href="model-comparison/#cnn24-comparison">Compare GNN-CSGD and CNN-CSGD with ANN-CSGD and raw HRRR →</a>
 </section>
 <!-- MODEL_PICKER_V2 END -->
+<!-- UNET_FULL_V1 forecast BEGIN -->
+<div id="unet-workspace" data-weather-only="unet" hidden>
+  <section class="panel unet-panel" id="unet-maps" aria-labelledby="unet-title">
+    <div class="section-head"><h2 id="unet-title">U-Net-CSGD forecast maps</h2><span class="badge" id="unet-status" role="status">Loading published runs…</span></div>
+    <p class="section-intro">Choose an initialization, accumulation duration, forecast window, and product. All times are UTC.</p>
+    <p class="note">Three separately trained models provide 6-, 12-, and 24-hour rainfall distributions. Only published, complete forecast cycles appear here.</p>
+    <div class="controls">
+      <label>Initialization (UTC)<select id="unet-init" disabled><option>No published initializations</option></select></label>
+      <label>Accumulation duration<select id="unet-duration"><option value="6">6-hour</option><option value="12" selected>12-hour</option><option value="24">24-hour</option></select></label>
+      <label>Forecast window<select id="unet-window" disabled></select></label>
+      <label>Forecast product<select id="unet-product" disabled></select></label>
+    </div>
+    <div class="map-navigation"><button type="button" id="unet-prev" disabled>Previous window</button><span id="unet-summary" class="selection-summary" aria-live="polite"></span><button type="button" id="unet-next" disabled>Next window</button></div>
+    <figure class="map-shell">
+      <p id="unet-empty" class="pending-box" role="status">Loading the U-Net forecast catalog…</p>
+      <img id="unet-image" alt="" hidden>
+      <figcaption class="figure-meta"><div><p id="unet-caption">Expected rainfall uses WPC colors and inch bins. Probabilities are in percent.</p><p id="unet-validity"></p></div><a id="unet-open" target="_blank" rel="noopener" hidden>Open full-resolution image</a></figcaption>
+    </figure>
+  </section>
+  <section class="panel unet-panel" id="unet-animations"><h2>U-Net forecast animations</h2><p class="section-intro">The animation uses the selected initialization, duration, and product.</p><p id="unet-animation-empty" class="pending-box">Select a published forecast.</p><img id="unet-animation" alt="" hidden></section>
+  <section class="panel unet-panel" id="unet-downloads"><h2>U-Net forecast downloads</h2><div id="unet-download-links" class="download-links"></div><p class="note">NPZ and NetCDF include the rainfall fields and ARI products. GRIB2 includes expected rainfall and fixed-threshold probabilities; ARI fields are excluded.</p></section>
+  <section class="panel unet-panel" id="unet-method"><h2>How U-Net-CSGD works</h2><div class="method-grid"><div><strong>Read the forecast</strong><span>HRRR rainfall and contextual features enter as a grid.</span></div><div><strong>See larger patterns</strong><span>The encoder reduces the grid to recognize broader weather patterns.</span></div><div><strong>Recover local detail</strong><span>The decoder increases the grid size. Skip connections bring back detail from the encoder.</span></div><div><strong>Predict rainfall uncertainty</strong><span>Each land cell receives a censored, shifted gamma distribution. It gives expected rainfall and exceedance probabilities.</span></div></div><p class="note">CONUS 0.25° grid · 13,318 land cells · forecast horizon 48 hours. The 2024 validation scores describe model selection; verification of a forecast date requires matching observations.</p><a href="model-comparison/#unet-validation">View U-Net validation results</a></section>
+</div>
+<!-- UNET_FULL_V1 forecast END -->
       <!-- CNN24H_V1 forecast BEGIN -->
 <section class="panel cnn24-panel" id="cnn24-forecast" data-cnn24="forecast" data-cnn-root="./" data-weather-only="cnn" hidden>
 <h2>CNN-CSGD 24-hour forecasts</h2><p class="cnn24-intro">Expected rainfall and exceedance probabilities · 24-hour accumulation · CONUS 0.25°</p>
