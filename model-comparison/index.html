@@ -6,7 +6,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Compare GNN-CSGD and CNN-CSGD with ANN-CSGD and raw HRRR on shared MRMS observations.">
-  <title>Four-System Model Comparison | HRRR Neural Weather Hub</title>
+  <title>Five-System Model Comparison | HRRR Neural Weather Hub</title>
   <link rel="stylesheet" href="../assets/gnn-style.css?v=downloads35-1">
   <link rel="stylesheet" href="../assets/gnn-comparison-v2.css?v=figures15-1">
   <link rel="stylesheet" href="../assets/gnn-comparison-dated-v1.css?v=dated19-1">
@@ -21,6 +21,10 @@
 <link rel="stylesheet" href="../assets/unet-full-v1.css?v=unet-full-1">
 <script src="../assets/unet-full-v1.js?v=unet-full-1" defer></script>
 <!-- UNET_FULL_V1 assets END -->
+<!-- UNET_PARITY_V1 assets BEGIN -->
+<link rel="stylesheet" href="../assets/unet-parity-v1.css?v=1">
+<script src="../assets/unet-parity-v1.js?v=1" defer></script>
+<!-- UNET_PARITY_V1 assets END -->
 </head>
 <body data-page="comparison" data-site-root="../">
   <a class="skip" href="#main">Skip to main content</a>
@@ -64,11 +68,11 @@
     <div class="hero-inner">
       <div>
         <p class="eyebrow">Forecast verification</p>
-        <h1>Model comparison<span>Raw HRRR · ANN-CSGD · GNN-CSGD · CNN-CSGD</span></h1>
+        <h1>Model comparison<span>Raw HRRR · ANN-CSGD · GNN-CSGD · CNN-CSGD · U-Net-CSGD</span></h1>
         <p class="hero-description">Compare precipitation forecast skill, discrimination, and calibration on the same CONUS 0.25° verification grid.</p>
-        <div class="hero-actions"><a class="button" href="#cnn24-comparison">Compare all four systems</a><a class="comparison-hero-link" href="../index.html#model-selector">Open live forecasts ↗</a></div>
+        <div class="hero-actions"><a class="button" href="#unet-five-comparison">Compare all five systems</a><a class="comparison-hero-link" href="../index.html#model-selector">Open live forecasts ↗</a></div>
       </div>
-      <aside class="run-card"><span class="small-label">Four-system comparison</span><strong>24-hour rainfall</strong><p>Matched initialization, valid window and MRMS observations for all four systems.</p><p>Existing 6-, 12- and 24-hour three-system results remain available below.</p></aside>
+      <aside class="run-card"><span class="small-label">Five-system comparison</span><strong>6 / 12 / 24-hour rainfall</strong><p>Matched initialization, valid window and MRMS observations for all five systems.</p><p>Existing four- and three-system evaluations remain available below.</p></aside>
 <aside class="run-card" aria-label="Evaluation scope" hidden>
         <span class="small-label" id="scope-label">Evaluation period</span><strong id="scope-period">Loading…</strong>
         <p id="scope-note">Select a forecast initialization or the 2025 test period. Every comparison uses matched observations.</p>
@@ -79,7 +83,31 @@
   <noscript><p class="noscript">Enable JavaScript to select a figure, or use the <a href="#comparison-downloads">comparison downloads</a>.</p></noscript>
   <main id="main" class="layout compare-layout unified-comparison">
     <div class="content">
-      <!-- CNN24H_V1 comparison BEGIN -->
+      <!-- UNET_PARITY_V1 comparison BEGIN -->
+<section id="unet-five-comparison" class="up-card" aria-labelledby="up-title">
+  <div class="up-heading"><div><p class="up-eyebrow">Observation-matched verification</p><h2 id="up-title">Five-system comparison</h2></div><span id="up-badge" class="up-badge">Loading dates</span></div>
+  <p>Compare Raw HRRR, ANN-CSGD, GNN-CSGD, CNN-CSGD and U-Net-CSGD on the same observed land cells. All times are UTC.</p>
+  <p class="up-note">These operational forecasts use different trained model versions. The controlled architecture benchmark and saved 2024 validation results are separate evaluations. A forecast can be available before its verification observations arrive.</p>
+  <div class="up-controls">
+    <label>Initialization (UTC)<select id="up-init"></select></label>
+    <label>Accumulation duration<select id="up-duration"><option value="6">6-hour</option><option value="12">12-hour</option><option value="24" selected>24-hour</option></select></label>
+    <label>Forecast window<select id="up-window"></select></label>
+    <label>Metric<select id="up-metric"></select></label>
+    <label>Precipitation threshold<select id="up-threshold"></select></label>
+    <label id="up-cutoff-label" hidden>Probability cutoff<select id="up-cutoff"><option value="0.1">10%</option><option value="0.2">20%</option><option value="0.3">30%</option><option value="0.4">40%</option><option value="0.5" selected>50%</option><option value="0.6">60%</option><option value="0.7">70%</option><option value="0.8">80%</option><option value="0.9">90%</option></select></label>
+  </div>
+  <p id="up-period" class="up-note"></p><p id="up-status" role="status" aria-live="polite">Loading the comparison catalog…</p>
+  <div id="up-results" hidden>
+    <h3 id="up-metric-title"></h3><p id="up-population" class="up-note"></p>
+    <div id="up-chart" class="up-chart"></div>
+    <div class="up-scroll"><table class="up-table"><thead><tr><th scope="col">System</th><th scope="col">Value</th></tr></thead><tbody id="up-values"></tbody></table></div>
+    <p id="up-convention" class="up-note"></p>
+    <details><summary>Forecast and observation provenance</summary><div id="up-provenance" class="up-provenance"></div></details>
+    <p><a id="up-download" target="_blank" rel="noopener">Download complete scores, ROC curves and provenance (JSON)</a></p>
+  </div>
+</section>
+<!-- UNET_PARITY_V1 comparison END -->
+<!-- CNN24H_V1 comparison BEGIN -->
 <section class="panel cnn24-panel" id="cnn24-comparison" data-cnn24="comparison" data-cnn-root="../">
 <h2>Four-system comparison with CNN</h2><p class="cnn24-intro">Raw HRRR · operational ANN-CSGD · operational GNN-CSGD · CNN-CSGD corrected v1</p>
 <p class="cnn24-note">24-hour research model. CNN predictions are generated after initialization from archived HRRR inputs. These comparisons use different trained model versions; the controlled architecture benchmark is separate.</p>
@@ -152,7 +180,7 @@
   <p class="section-intro">Results from the saved training reports. Lower CRPS is better. Compare architectures within the same accumulation duration.</p>
   <div class="unet-table-wrap"><table class="unet-table"><thead><tr><th scope="col">Duration</th><th scope="col">U-Net CRPS (mm)</th><th scope="col">Matched CNN CRPS (mm)</th><th scope="col">U-Net CRPS reduction</th><th scope="col">Best epoch</th></tr></thead><tbody id="unet-validation-rows"></tbody></table></div>
   <p id="unet-validation-status" role="status">Loading saved validation scores…</p>
-  <p class="note">These are validation point estimates used for model selection. They are separate from the forecast-date MRMS comparisons above. A completed map export does not establish forecast skill. U-Net has not yet been added to the observation-matched comparison selector.</p>
+  <p class="note">These are validation point estimates used for model selection. They are separate from the forecast-date MRMS comparisons above. A completed map export does not establish forecast skill. The observation-matched five-system comparison is above.</p>
   <a href="../index.html?model=unet#unet-maps">Open U-Net forecasts</a>
 </section>
 <!-- UNET_FULL_V1 validation END -->
