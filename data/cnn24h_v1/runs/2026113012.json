@@ -1,7 +1,7 @@
 {
   "duration_hours": 24,
   "forecast_origin": "CNN retrospective research trial; ANN/GNN stored operational forecasts",
-  "generated_utc": "2026-11-30T15:45:18.311839+00:00",
+  "generated_utc": "2026-12-01T15:27:26.834468+00:00",
   "initialization": "2026113012",
   "labels": [
     "Raw HRRR",
@@ -19,7 +19,7 @@
   "normalization_sha256": "f8764ff7c82f26b6d9c5a311be4e4b12f607ee047e7415bac07ce40aa16ac66c",
   "schema_version": 1,
   "source_trial_report_sha256": "72fbac286a61ff366b98df0accc9ae7daaafd8b113429ae417ffd4b8822d7c70",
-  "status": "WAITING",
+  "status": "PARTIAL",
   "threshold_mm": [
     12.7,
     25.4,
@@ -27,7 +27,7 @@
     76.2,
     127.0
   ],
-  "verified_windows": 0,
+  "verified_windows": 1,
   "version": "cnn24h_operational_comparison_v1",
   "weights_sha256": "a1c167cecd780894324c521ddb78077a8df062122be5591ffa86d28a0cc68b38",
   "windows": [
@@ -42,9 +42,1968 @@
         "prob_gt_3inch_percent": "products/cnn24h_corrected_v1/2026113012/maps/24h/f00_f24/prob_gt_3inch_percent.png",
         "prob_gt_5inch_percent": "products/cnn24h_corrected_v1/2026113012/maps/24h/f00_f24/prob_gt_5inch_percent.png"
       },
-      "observation_provenance": [],
-      "reason": "Forecast window has not ended",
-      "scores": null,
+      "observation_provenance": [
+        {
+          "file": "MRMS_MultiSensor_QPE_06H_Pass2_ann025_20261130-180000.npy",
+          "sha256": "f9d3c1db488a9c486089e74cbc84beb566170ad8c3ed7a577c19c06e34550827"
+        },
+        {
+          "file": "MRMS_MultiSensor_QPE_06H_Pass2_ann025_20261130-180000.source.txt",
+          "sha256": "c73b6eef0fbc86309dfd83e640195ec868035c19a2516c7eba858c05454ed711"
+        },
+        {
+          "file": "MRMS_MultiSensor_QPE_06H_Pass2_ann025_20261201-000000.npy",
+          "sha256": "1998ad71615f4459c890703ea27d119fc3343d20c1f1f7ec192df0fcd34ad74b"
+        },
+        {
+          "file": "MRMS_MultiSensor_QPE_06H_Pass2_ann025_20261201-000000.source.txt",
+          "sha256": "c1fc4a16025e782f34454af687a92b672cb5b5afcb4aeb0f9c610ee589b59d6d"
+        },
+        {
+          "file": "MRMS_MultiSensor_QPE_06H_Pass2_ann025_20261201-060000.npy",
+          "sha256": "d49039083cb09083d5ff0fb5c55ff23188f070264dcedd4a53d27c649f324cbe"
+        },
+        {
+          "file": "MRMS_MultiSensor_QPE_06H_Pass2_ann025_20261201-060000.source.txt",
+          "sha256": "c1c3e2d92ccba27cfd4f48668addf0d03d100172268d92c384a54f61c9694442"
+        },
+        {
+          "file": "MRMS_MultiSensor_QPE_06H_Pass2_ann025_20261201-120000.npy",
+          "sha256": "ecc295506b6b25938a8fde88e83a4c3bdb573a57c2b4e9fc9027474cdbe5c0c2"
+        },
+        {
+          "file": "MRMS_MultiSensor_QPE_06H_Pass2_ann025_20261201-120000.source.txt",
+          "sha256": "148582a79ae3cc9e615834ae4ef3dbe9cfddbc8dca02c844c51ae61db8da0b1a"
+        }
+      ],
+      "reason": null,
+      "scores": {
+        "excluded_land_cells": 0,
+        "mask_sha256": "ac6f826698a1a804528ce7083d1e8685e64a007755dfbe62eba960143e9ace54",
+        "models": {
+          "ann_operational": {
+            "bias": -0.1196701219024279,
+            "crps": 0.6165547378502126,
+            "crpss": 0.43062971829853913,
+            "mae": 0.9143946223407939,
+            "rmse": 3.347415513405479
+          },
+          "cnn_csgd_24h_corrected_v1": {
+            "bias": -0.23157826077170235,
+            "crps": 0.6092976882698544,
+            "crpss": 0.4373313915000089,
+            "mae": 0.8716385182935825,
+            "rmse": 3.2629061187682353
+          },
+          "gnn_operational": {
+            "bias": -0.1862749314462522,
+            "crps": 0.6236694121576714,
+            "crpss": 0.4240595245006997,
+            "mae": 0.9038222025535876,
+            "rmse": 3.4024313390928542
+          },
+          "raw_hrrr": {
+            "bias": 0.24613305184621498,
+            "crps": 1.082871301269447,
+            "crpss": 0.0,
+            "mae": 1.082871301269447,
+            "rmse": 3.919136785619942
+          }
+        },
+        "n_samples": 13318,
+        "thresholds": [
+          {
+            "climatology_brier": 0.031015030146006546,
+            "climatology_note": null,
+            "event_rate": 0.03994593782850278,
+            "label": "0p5inch",
+            "mask_sha256": "ac6f826698a1a804528ce7083d1e8685e64a007755dfbe62eba960143e9ace54",
+            "models": {
+              "ann_operational": {
+                "bins": [
+                  {
+                    "event_frequency": 0.003092951326713332,
+                    "events": 38,
+                    "lower": 0.0,
+                    "mean_probability": 0.0035812599456697273,
+                    "n": 12286,
+                    "upper": 0.1
+                  },
+                  {
+                    "event_frequency": 0.11851851851851852,
+                    "events": 32,
+                    "lower": 0.1,
+                    "mean_probability": 0.14420337881941464,
+                    "n": 270,
+                    "upper": 0.2
+                  },
+                  {
+                    "event_frequency": 0.3442622950819672,
+                    "events": 63,
+                    "lower": 0.2,
+                    "mean_probability": 0.24839505393380049,
+                    "n": 183,
+                    "upper": 0.3
+                  },
+                  {
+                    "event_frequency": 0.4701492537313433,
+                    "events": 63,
+                    "lower": 0.3,
+                    "mean_probability": 0.35053331183174485,
+                    "n": 134,
+                    "upper": 0.4
+                  },
+                  {
+                    "event_frequency": 0.6576576576576577,
+                    "events": 73,
+                    "lower": 0.4,
+                    "mean_probability": 0.44230358974036615,
+                    "n": 111,
+                    "upper": 0.5
+                  },
+                  {
+                    "event_frequency": 0.6626506024096386,
+                    "events": 55,
+                    "lower": 0.5,
+                    "mean_probability": 0.5505039896870355,
+                    "n": 83,
+                    "upper": 0.6
+                  },
+                  {
+                    "event_frequency": 0.7808219178082192,
+                    "events": 57,
+                    "lower": 0.6,
+                    "mean_probability": 0.646195984739359,
+                    "n": 73,
+                    "upper": 0.7
+                  },
+                  {
+                    "event_frequency": 0.6818181818181818,
+                    "events": 30,
+                    "lower": 0.7,
+                    "mean_probability": 0.7512479014930936,
+                    "n": 44,
+                    "upper": 0.8
+                  },
+                  {
+                    "event_frequency": 0.8837209302325582,
+                    "events": 38,
+                    "lower": 0.8,
+                    "mean_probability": 0.8606964785723665,
+                    "n": 43,
+                    "upper": 0.9
+                  },
+                  {
+                    "event_frequency": 0.9120879120879121,
+                    "events": 83,
+                    "lower": 0.9,
+                    "mean_probability": 0.9578995780274362,
+                    "n": 91,
+                    "upper": 1.0
+                  }
+                ],
+                "brier": 0.01702711513774246,
+                "bss_monthly": 0.45100439826801697,
+                "bss_raw": 0.4482551839307687,
+                "ece": 0.007340478864304264,
+                "reliability_penalty": 0.022948458345192605,
+                "resolution": 0.5730169403458582,
+                "roc_auc": 0.9874695537529888
+              },
+              "cnn_csgd_24h_corrected_v1": {
+                "bins": [
+                  {
+                    "event_frequency": 0.0032346757237586934,
+                    "events": 40,
+                    "lower": 0.0,
+                    "mean_probability": 0.002912863296955898,
+                    "n": 12366,
+                    "upper": 0.1
+                  },
+                  {
+                    "event_frequency": 0.20535714285714285,
+                    "events": 46,
+                    "lower": 0.1,
+                    "mean_probability": 0.14303050872333434,
+                    "n": 224,
+                    "upper": 0.2
+                  },
+                  {
+                    "event_frequency": 0.3655913978494624,
+                    "events": 68,
+                    "lower": 0.2,
+                    "mean_probability": 0.2468240424812686,
+                    "n": 186,
+                    "upper": 0.3
+                  },
+                  {
+                    "event_frequency": 0.5359477124183006,
+                    "events": 82,
+                    "lower": 0.3,
+                    "mean_probability": 0.3509431289393197,
+                    "n": 153,
+                    "upper": 0.4
+                  },
+                  {
+                    "event_frequency": 0.6363636363636364,
+                    "events": 56,
+                    "lower": 0.4,
+                    "mean_probability": 0.45437409102483867,
+                    "n": 88,
+                    "upper": 0.5
+                  },
+                  {
+                    "event_frequency": 0.7037037037037037,
+                    "events": 57,
+                    "lower": 0.5,
+                    "mean_probability": 0.5443700077645677,
+                    "n": 81,
+                    "upper": 0.6
+                  },
+                  {
+                    "event_frequency": 0.7272727272727273,
+                    "events": 32,
+                    "lower": 0.6,
+                    "mean_probability": 0.6431020599996059,
+                    "n": 44,
+                    "upper": 0.7
+                  },
+                  {
+                    "event_frequency": 0.7714285714285715,
+                    "events": 27,
+                    "lower": 0.7,
+                    "mean_probability": 0.7462047064332809,
+                    "n": 35,
+                    "upper": 0.8
+                  },
+                  {
+                    "event_frequency": 0.8070175438596491,
+                    "events": 46,
+                    "lower": 0.8,
+                    "mean_probability": 0.8513120526439765,
+                    "n": 57,
+                    "upper": 0.9
+                  },
+                  {
+                    "event_frequency": 0.9285714285714286,
+                    "events": 78,
+                    "lower": 0.9,
+                    "mean_probability": 0.9621888214633787,
+                    "n": 84,
+                    "upper": 1.0
+                  }
+                ],
+                "brier": 0.01765213406571096,
+                "bss_monthly": 0.430852267993561,
+                "bss_raw": 0.42800213750087945,
+                "ece": 0.008048748301993676,
+                "reliability_penalty": 0.027887444801198695,
+                "resolution": 0.561005092678747,
+                "roc_auc": 0.987642881252874
+              },
+              "gnn_operational": {
+                "bins": [
+                  {
+                    "event_frequency": 0.003164300202839757,
+                    "events": 39,
+                    "lower": 0.0,
+                    "mean_probability": 0.0037411303212937577,
+                    "n": 12325,
+                    "upper": 0.1
+                  },
+                  {
+                    "event_frequency": 0.1518987341772152,
+                    "events": 36,
+                    "lower": 0.1,
+                    "mean_probability": 0.14735171432338287,
+                    "n": 237,
+                    "upper": 0.2
+                  },
+                  {
+                    "event_frequency": 0.32065217391304346,
+                    "events": 59,
+                    "lower": 0.2,
+                    "mean_probability": 0.2487217178483859,
+                    "n": 184,
+                    "upper": 0.3
+                  },
+                  {
+                    "event_frequency": 0.4589041095890411,
+                    "events": 67,
+                    "lower": 0.3,
+                    "mean_probability": 0.34678024554194087,
+                    "n": 146,
+                    "upper": 0.4
+                  },
+                  {
+                    "event_frequency": 0.7540983606557377,
+                    "events": 92,
+                    "lower": 0.4,
+                    "mean_probability": 0.4474976908878789,
+                    "n": 122,
+                    "upper": 0.5
+                  },
+                  {
+                    "event_frequency": 0.6538461538461539,
+                    "events": 51,
+                    "lower": 0.5,
+                    "mean_probability": 0.5475386847024672,
+                    "n": 78,
+                    "upper": 0.6
+                  },
+                  {
+                    "event_frequency": 0.7096774193548387,
+                    "events": 44,
+                    "lower": 0.6,
+                    "mean_probability": 0.6498491380845708,
+                    "n": 62,
+                    "upper": 0.7
+                  },
+                  {
+                    "event_frequency": 0.8113207547169812,
+                    "events": 43,
+                    "lower": 0.7,
+                    "mean_probability": 0.7522269536325952,
+                    "n": 53,
+                    "upper": 0.8
+                  },
+                  {
+                    "event_frequency": 0.8205128205128205,
+                    "events": 32,
+                    "lower": 0.8,
+                    "mean_probability": 0.8554466837294492,
+                    "n": 39,
+                    "upper": 0.9
+                  },
+                  {
+                    "event_frequency": 0.9583333333333334,
+                    "events": 69,
+                    "lower": 0.9,
+                    "mean_probability": 0.9566007590299779,
+                    "n": 72,
+                    "upper": 1.0
+                  }
+                ],
+                "brier": 0.01727768533492655,
+                "bss_monthly": 0.44292540572780326,
+                "bss_raw": 0.44013573408624873,
+                "ece": 0.00689428729527579,
+                "reliability_penalty": 0.03054592145918132,
+                "resolution": 0.5780195890885562,
+                "roc_auc": 0.987567904980659
+              },
+              "raw_hrrr": {
+                "bins": [
+                  {
+                    "event_frequency": 0.01535207958016762,
+                    "events": 196,
+                    "lower": 0.0,
+                    "mean_probability": 0.0,
+                    "n": 12767,
+                    "upper": 0.1
+                  },
+                  {
+                    "event_frequency": null,
+                    "events": 0,
+                    "lower": 0.1,
+                    "mean_probability": null,
+                    "n": 0,
+                    "upper": 0.2
+                  },
+                  {
+                    "event_frequency": null,
+                    "events": 0,
+                    "lower": 0.2,
+                    "mean_probability": null,
+                    "n": 0,
+                    "upper": 0.3
+                  },
+                  {
+                    "event_frequency": null,
+                    "events": 0,
+                    "lower": 0.3,
+                    "mean_probability": null,
+                    "n": 0,
+                    "upper": 0.4
+                  },
+                  {
+                    "event_frequency": null,
+                    "events": 0,
+                    "lower": 0.4,
+                    "mean_probability": null,
+                    "n": 0,
+                    "upper": 0.5
+                  },
+                  {
+                    "event_frequency": null,
+                    "events": 0,
+                    "lower": 0.5,
+                    "mean_probability": null,
+                    "n": 0,
+                    "upper": 0.6
+                  },
+                  {
+                    "event_frequency": null,
+                    "events": 0,
+                    "lower": 0.6,
+                    "mean_probability": null,
+                    "n": 0,
+                    "upper": 0.7
+                  },
+                  {
+                    "event_frequency": null,
+                    "events": 0,
+                    "lower": 0.7,
+                    "mean_probability": null,
+                    "n": 0,
+                    "upper": 0.8
+                  },
+                  {
+                    "event_frequency": null,
+                    "events": 0,
+                    "lower": 0.8,
+                    "mean_probability": null,
+                    "n": 0,
+                    "upper": 0.9
+                  },
+                  {
+                    "event_frequency": 0.6098003629764065,
+                    "events": 336,
+                    "lower": 0.9,
+                    "mean_probability": 1.0,
+                    "n": 551,
+                    "upper": 1.0
+                  }
+                ],
+                "brier": 0.03086048956299745,
+                "bss_monthly": 0.004982764236616255,
+                "bss_raw": 0.0,
+                "ece": 0.030860489562997445,
+                "reliability_penalty": 0.17014613872941778,
+                "resolution": 0.36544521466891455,
+                "roc_auc": 0.8073818403352351
+              }
+            },
+            "n_events": 532,
+            "n_samples": 13318,
+            "raw_hrrr_brier": 0.03086048956299745,
+            "status": "VERIFIED",
+            "threshold_mm": 12.7
+          },
+          {
+            "climatology_brier": 0.011560397899842745,
+            "climatology_note": null,
+            "event_rate": 0.013890974620813935,
+            "label": "1inch",
+            "mask_sha256": "ac6f826698a1a804528ce7083d1e8685e64a007755dfbe62eba960143e9ace54",
+            "models": {
+              "ann_operational": {
+                "bins": [
+                  {
+                    "event_frequency": 0.0029248768472906403,
+                    "events": 38,
+                    "lower": 0.0,
+                    "mean_probability": 0.0015886778482918167,
+                    "n": 12992,
+                    "upper": 0.1
+                  },
+                  {
+                    "event_frequency": 0.2028985507246377,
+                    "events": 28,
+                    "lower": 0.1,
+                    "mean_probability": 0.14089841771490855,
+                    "n": 138,
+                    "upper": 0.2
+                  },
+                  {
+                    "event_frequency": 0.46153846153846156,
+                    "events": 24,
+                    "lower": 0.2,
+                    "mean_probability": 0.24552363471990887,
+                    "n": 52,
+                    "upper": 0.3
+                  },
+                  {
+                    "event_frequency": 0.4583333333333333,
+                    "events": 11,
+                    "lower": 0.3,
+                    "mean_probability": 0.35270775663165327,
+                    "n": 24,
+                    "upper": 0.4
+                  },
+                  {
+                    "event_frequency": 0.6666666666666666,
+                    "events": 22,
+                    "lower": 0.4,
+                    "mean_probability": 0.4522661293533646,
+                    "n": 33,
+                    "upper": 0.5
+                  },
+                  {
+                    "event_frequency": 0.7272727272727273,
+                    "events": 16,
+                    "lower": 0.5,
+                    "mean_probability": 0.5415947654596285,
+                    "n": 22,
+                    "upper": 0.6
+                  },
+                  {
+                    "event_frequency": 0.6666666666666666,
+                    "events": 18,
+                    "lower": 0.6,
+                    "mean_probability": 0.6546425831106423,
+                    "n": 27,
+                    "upper": 0.7
+                  },
+                  {
+                    "event_frequency": 0.75,
+                    "events": 6,
+                    "lower": 0.7,
+                    "mean_probability": 0.7550757445364837,
+                    "n": 8,
+                    "upper": 0.8
+                  },
+                  {
+                    "event_frequency": 1.0,
+                    "events": 17,
+                    "lower": 0.8,
+                    "mean_probability": 0.849649100264956,
+                    "n": 17,
+                    "upper": 0.9
+                  },
+                  {
+                    "event_frequency": 1.0,
+                    "events": 5,
+                    "lower": 0.9,
+                    "mean_probability": 0.9299098372700418,
+                    "n": 5,
+                    "upper": 1.0
+                  }
+                ],
+                "brier": 0.007668393113241987,
+                "bss_monthly": 0.3366670265435847,
+                "bss_raw": 0.3956943225907883,
+                "ece": 0.004063335771017991,
+                "reliability_penalty": 0.03253985736812672,
+                "resolution": 0.46124001651078694,
+                "roc_auc": 0.9887664867334403
+              },
+              "cnn_csgd_24h_corrected_v1": {
+                "bins": [
+                  {
+                    "event_frequency": 0.003451979134703897,
+                    "events": 45,
+                    "lower": 0.0,
+                    "mean_probability": 0.0015255571741580078,
+                    "n": 13036,
+                    "upper": 0.1
+                  },
+                  {
+                    "event_frequency": 0.26851851851851855,
+                    "events": 29,
+                    "lower": 0.1,
+                    "mean_probability": 0.13811542946968555,
+                    "n": 108,
+                    "upper": 0.2
+                  },
+                  {
+                    "event_frequency": 0.40625,
+                    "events": 13,
+                    "lower": 0.2,
+                    "mean_probability": 0.2425297045957635,
+                    "n": 32,
+                    "upper": 0.3
+                  },
+                  {
+                    "event_frequency": 0.45,
+                    "events": 18,
+                    "lower": 0.3,
+                    "mean_probability": 0.34378987465489774,
+                    "n": 40,
+                    "upper": 0.4
+                  },
+                  {
+                    "event_frequency": 0.6071428571428571,
+                    "events": 17,
+                    "lower": 0.4,
+                    "mean_probability": 0.4351404646853571,
+                    "n": 28,
+                    "upper": 0.5
+                  },
+                  {
+                    "event_frequency": 0.7272727272727273,
+                    "events": 16,
+                    "lower": 0.5,
+                    "mean_probability": 0.5505586841716311,
+                    "n": 22,
+                    "upper": 0.6
+                  },
+                  {
+                    "event_frequency": 0.6875,
+                    "events": 11,
+                    "lower": 0.6,
+                    "mean_probability": 0.644784813286359,
+                    "n": 16,
+                    "upper": 0.7
+                  },
+                  {
+                    "event_frequency": 1.0,
+                    "events": 13,
+                    "lower": 0.7,
+                    "mean_probability": 0.7379480798495922,
+                    "n": 13,
+                    "upper": 0.8
+                  },
+                  {
+                    "event_frequency": 1.0,
+                    "events": 15,
+                    "lower": 0.8,
+                    "mean_probability": 0.8392677531112731,
+                    "n": 15,
+                    "upper": 0.9
+                  },
+                  {
+                    "event_frequency": 1.0,
+                    "events": 8,
+                    "lower": 0.9,
+                    "mean_probability": 0.9563638664837399,
+                    "n": 8,
+                    "upper": 1.0
+                  }
+                ],
+                "brier": 0.0075666867222982164,
+                "bss_monthly": 0.3454648544232941,
+                "bss_raw": 0.4037092676475288,
+                "ece": 0.004823381244898521,
+                "reliability_penalty": 0.033075336264729714,
+                "resolution": 0.4619525824147775,
+                "roc_auc": 0.9898131589291264
+              },
+              "gnn_operational": {
+                "bins": [
+                  {
+                    "event_frequency": 0.003227789732554565,
+                    "events": 42,
+                    "lower": 0.0,
+                    "mean_probability": 0.0017045356503259366,
+                    "n": 13012,
+                    "upper": 0.1
+                  },
+                  {
+                    "event_frequency": 0.21804511278195488,
+                    "events": 29,
+                    "lower": 0.1,
+                    "mean_probability": 0.14100188253433557,
+                    "n": 133,
+                    "upper": 0.2
+                  },
+                  {
+                    "event_frequency": 0.509090909090909,
+                    "events": 28,
+                    "lower": 0.2,
+                    "mean_probability": 0.25165943385019124,
+                    "n": 55,
+                    "upper": 0.3
+                  },
+                  {
+                    "event_frequency": 0.5217391304347826,
+                    "events": 12,
+                    "lower": 0.3,
+                    "mean_probability": 0.3359789967655345,
+                    "n": 23,
+                    "upper": 0.4
+                  },
+                  {
+                    "event_frequency": 0.6785714285714286,
+                    "events": 19,
+                    "lower": 0.4,
+                    "mean_probability": 0.45189396087345235,
+                    "n": 28,
+                    "upper": 0.5
+                  },
+                  {
+                    "event_frequency": 0.6818181818181818,
+                    "events": 15,
+                    "lower": 0.5,
+                    "mean_probability": 0.5386002776219652,
+                    "n": 22,
+                    "upper": 0.6
+                  },
+                  {
+                    "event_frequency": 0.8,
+                    "events": 12,
+                    "lower": 0.6,
+                    "mean_probability": 0.6442411396269725,
+                    "n": 15,
+                    "upper": 0.7
+                  },
+                  {
+                    "event_frequency": 0.8888888888888888,
+                    "events": 16,
+                    "lower": 0.7,
+                    "mean_probability": 0.7426549219088923,
+                    "n": 18,
+                    "upper": 0.8
+                  },
+                  {
+                    "event_frequency": 1.0,
+                    "events": 10,
+                    "lower": 0.8,
+                    "mean_probability": 0.8366709984990257,
+                    "n": 10,
+                    "upper": 0.9
+                  },
+                  {
+                    "event_frequency": 1.0,
+                    "events": 2,
+                    "lower": 0.9,
+                    "mean_probability": 0.937086776084487,
+                    "n": 2,
+                    "upper": 1.0
+                  }
+                ],
+                "brier": 0.007870190758485504,
+                "bss_monthly": 0.31921108367796225,
+                "bss_raw": 0.37979171289047375,
+                "ece": 0.004859890352565,
+                "reliability_penalty": 0.044793415297012584,
+                "resolution": 0.45686967449509774,
+                "roc_auc": 0.9887767764718957
+              },
+              "raw_hrrr": {
+                "bins": [
+                  {
+                    "event_frequency": 0.006772180794399635,
+                    "events": 89,
+                    "lower": 0.0,
+                    "mean_probability": 0.0,
+                    "n": 13142,
+                    "upper": 0.1
+                  },
+                  {
+                    "event_frequency": null,
+                    "events": 0,
+                    "lower": 0.1,
+                    "mean_probability": null,
+                    "n": 0,
+                    "upper": 0.2
+                  },
+                  {
+                    "event_frequency": null,
+                    "events": 0,
+                    "lower": 0.2,
+                    "mean_probability": null,
+                    "n": 0,
+                    "upper": 0.3
+                  },
+                  {
+                    "event_frequency": null,
+                    "events": 0,
+                    "lower": 0.3,
+                    "mean_probability": null,
+                    "n": 0,
+                    "upper": 0.4
+                  },
+                  {
+                    "event_frequency": null,
+                    "events": 0,
+                    "lower": 0.4,
+                    "mean_probability": null,
+                    "n": 0,
+                    "upper": 0.5
+                  },
+                  {
+                    "event_frequency": null,
+                    "events": 0,
+                    "lower": 0.5,
+                    "mean_probability": null,
+                    "n": 0,
+                    "upper": 0.6
+                  },
+                  {
+                    "event_frequency": null,
+                    "events": 0,
+                    "lower": 0.6,
+                    "mean_probability": null,
+                    "n": 0,
+                    "upper": 0.7
+                  },
+                  {
+                    "event_frequency": null,
+                    "events": 0,
+                    "lower": 0.7,
+                    "mean_probability": null,
+                    "n": 0,
+                    "upper": 0.8
+                  },
+                  {
+                    "event_frequency": null,
+                    "events": 0,
+                    "lower": 0.8,
+                    "mean_probability": null,
+                    "n": 0,
+                    "upper": 0.9
+                  },
+                  {
+                    "event_frequency": 0.5454545454545454,
+                    "events": 96,
+                    "lower": 0.9,
+                    "mean_probability": 1.0,
+                    "n": 176,
+                    "upper": 1.0
+                  }
+                ],
+                "brier": 0.012689593031986785,
+                "bss_monthly": -0.09767787769306802,
+                "bss_raw": 0.0,
+                "ece": 0.012689593031986785,
+                "reliability_penalty": 0.2026329335554021,
+                "resolution": 0.27625107312953034,
+                "roc_auc": 0.7564136968766528
+              }
+            },
+            "n_events": 185,
+            "n_samples": 13318,
+            "raw_hrrr_brier": 0.012689593031986785,
+            "status": "VERIFIED",
+            "threshold_mm": 25.4
+          },
+          {
+            "climatology_brier": 0.002606793502496281,
+            "climatology_note": null,
+            "event_rate": 0.002853281273464484,
+            "label": "2inch",
+            "mask_sha256": "ac6f826698a1a804528ce7083d1e8685e64a007755dfbe62eba960143e9ace54",
+            "models": {
+              "ann_operational": {
+                "bins": [
+                  {
+                    "event_frequency": 0.0012799277217286553,
+                    "events": 17,
+                    "lower": 0.0,
+                    "mean_probability": 0.00046241120004312776,
+                    "n": 13282,
+                    "upper": 0.1
+                  },
+                  {
+                    "event_frequency": 0.42857142857142855,
+                    "events": 9,
+                    "lower": 0.1,
+                    "mean_probability": 0.14475329455423194,
+                    "n": 21,
+                    "upper": 0.2
+                  },
+                  {
+                    "event_frequency": 0.875,
+                    "events": 7,
+                    "lower": 0.2,
+                    "mean_probability": 0.24125929372746374,
+                    "n": 8,
+                    "upper": 0.3
+                  },
+                  {
+                    "event_frequency": 0.6,
+                    "events": 3,
+                    "lower": 0.3,
+                    "mean_probability": 0.3253093728722864,
+                    "n": 5,
+                    "upper": 0.4
+                  },
+                  {
+                    "event_frequency": 1.0,
+                    "events": 1,
+                    "lower": 0.4,
+                    "mean_probability": 0.42234312187080003,
+                    "n": 1,
+                    "upper": 0.5
+                  },
+                  {
+                    "event_frequency": 1.0,
+                    "events": 1,
+                    "lower": 0.5,
+                    "mean_probability": 0.5176270353659289,
+                    "n": 1,
+                    "upper": 0.6
+                  },
+                  {
+                    "event_frequency": null,
+                    "events": 0,
+                    "lower": 0.6,
+                    "mean_probability": null,
+                    "n": 0,
+                    "upper": 0.7
+                  },
+                  {
+                    "event_frequency": null,
+                    "events": 0,
+                    "lower": 0.7,
+                    "mean_probability": null,
+                    "n": 0,
+                    "upper": 0.8
+                  },
+                  {
+                    "event_frequency": null,
+                    "events": 0,
+                    "lower": 0.8,
+                    "mean_probability": null,
+                    "n": 0,
+                    "upper": 0.9
+                  },
+                  {
+                    "event_frequency": null,
+                    "events": 0,
+                    "lower": 0.9,
+                    "mean_probability": null,
+                    "n": 0,
+                    "upper": 1.0
+                  }
+                ],
+                "brier": 0.0022030231745857414,
+                "bss_monthly": 0.15489156602695486,
+                "bss_raw": 0.22789835160176564,
+                "ece": 0.0018262384655331459,
+                "reliability_penalty": 0.15457653218915712,
+                "resolution": 0.36143857380943695,
+                "roc_auc": 0.9922974793912491
+              },
+              "cnn_csgd_24h_corrected_v1": {
+                "bins": [
+                  {
+                    "event_frequency": 0.001279638690252164,
+                    "events": 17,
+                    "lower": 0.0,
+                    "mean_probability": 0.00037575395197605576,
+                    "n": 13285,
+                    "upper": 0.1
+                  },
+                  {
+                    "event_frequency": 0.47058823529411764,
+                    "events": 8,
+                    "lower": 0.1,
+                    "mean_probability": 0.14466018986252152,
+                    "n": 17,
+                    "upper": 0.2
+                  },
+                  {
+                    "event_frequency": 0.7,
+                    "events": 7,
+                    "lower": 0.2,
+                    "mean_probability": 0.24529016044074017,
+                    "n": 10,
+                    "upper": 0.3
+                  },
+                  {
+                    "event_frequency": 1.0,
+                    "events": 2,
+                    "lower": 0.3,
+                    "mean_probability": 0.35069404417119754,
+                    "n": 2,
+                    "upper": 0.4
+                  },
+                  {
+                    "event_frequency": 1.0,
+                    "events": 1,
+                    "lower": 0.4,
+                    "mean_probability": 0.44739461543883746,
+                    "n": 1,
+                    "upper": 0.5
+                  },
+                  {
+                    "event_frequency": null,
+                    "events": 0,
+                    "lower": 0.5,
+                    "mean_probability": null,
+                    "n": 0,
+                    "upper": 0.6
+                  },
+                  {
+                    "event_frequency": 1.0,
+                    "events": 3,
+                    "lower": 0.6,
+                    "mean_probability": 0.6516352073853917,
+                    "n": 3,
+                    "upper": 0.7
+                  },
+                  {
+                    "event_frequency": null,
+                    "events": 0,
+                    "lower": 0.7,
+                    "mean_probability": null,
+                    "n": 0,
+                    "upper": 0.8
+                  },
+                  {
+                    "event_frequency": null,
+                    "events": 0,
+                    "lower": 0.8,
+                    "mean_probability": null,
+                    "n": 0,
+                    "upper": 0.9
+                  },
+                  {
+                    "event_frequency": null,
+                    "events": 0,
+                    "lower": 0.9,
+                    "mean_probability": null,
+                    "n": 0,
+                    "upper": 1.0
+                  }
+                ],
+                "brier": 0.0020718402121004125,
+                "bss_monthly": 0.20521506206133866,
+                "bss_raw": 0.27387452776965016,
+                "ece": 0.0018765802365212814,
+                "reliability_penalty": 0.14243277227579215,
+                "resolution": 0.3847302449637003,
+                "roc_auc": 0.9944118579581483
+              },
+              "gnn_operational": {
+                "bins": [
+                  {
+                    "event_frequency": 0.0014297539318233125,
+                    "events": 19,
+                    "lower": 0.0,
+                    "mean_probability": 0.0004281876438806586,
+                    "n": 13289,
+                    "upper": 0.1
+                  },
+                  {
+                    "event_frequency": 0.6,
+                    "events": 12,
+                    "lower": 0.1,
+                    "mean_probability": 0.14866888959750246,
+                    "n": 20,
+                    "upper": 0.2
+                  },
+                  {
+                    "event_frequency": 0.6666666666666666,
+                    "events": 4,
+                    "lower": 0.2,
+                    "mean_probability": 0.24594035131110212,
+                    "n": 6,
+                    "upper": 0.3
+                  },
+                  {
+                    "event_frequency": 1.0,
+                    "events": 2,
+                    "lower": 0.3,
+                    "mean_probability": 0.31883660893006244,
+                    "n": 2,
+                    "upper": 0.4
+                  },
+                  {
+                    "event_frequency": 1.0,
+                    "events": 1,
+                    "lower": 0.4,
+                    "mean_probability": 0.48504934453378024,
+                    "n": 1,
+                    "upper": 0.5
+                  },
+                  {
+                    "event_frequency": null,
+                    "events": 0,
+                    "lower": 0.5,
+                    "mean_probability": null,
+                    "n": 0,
+                    "upper": 0.6
+                  },
+                  {
+                    "event_frequency": null,
+                    "events": 0,
+                    "lower": 0.6,
+                    "mean_probability": null,
+                    "n": 0,
+                    "upper": 0.7
+                  },
+                  {
+                    "event_frequency": null,
+                    "events": 0,
+                    "lower": 0.7,
+                    "mean_probability": null,
+                    "n": 0,
+                    "upper": 0.8
+                  },
+                  {
+                    "event_frequency": null,
+                    "events": 0,
+                    "lower": 0.8,
+                    "mean_probability": null,
+                    "n": 0,
+                    "upper": 0.9
+                  },
+                  {
+                    "event_frequency": null,
+                    "events": 0,
+                    "lower": 0.9,
+                    "mean_probability": null,
+                    "n": 0,
+                    "upper": 1.0
+                  }
+                ],
+                "brier": 0.0022846797209138403,
+                "bss_monthly": 0.123567049432179,
+                "bss_raw": 0.1992798809702493,
+                "ece": 0.002007664209210043,
+                "reliability_penalty": 0.1673863157288986,
+                "resolution": 0.3374208434945368,
+                "roc_auc": 0.9932724318325936
+              },
+              "raw_hrrr": {
+                "bins": [
+                  {
+                    "event_frequency": 0.001505797319680771,
+                    "events": 20,
+                    "lower": 0.0,
+                    "mean_probability": 0.0,
+                    "n": 13282,
+                    "upper": 0.1
+                  },
+                  {
+                    "event_frequency": null,
+                    "events": 0,
+                    "lower": 0.1,
+                    "mean_probability": null,
+                    "n": 0,
+                    "upper": 0.2
+                  },
+                  {
+                    "event_frequency": null,
+                    "events": 0,
+                    "lower": 0.2,
+                    "mean_probability": null,
+                    "n": 0,
+                    "upper": 0.3
+                  },
+                  {
+                    "event_frequency": null,
+                    "events": 0,
+                    "lower": 0.3,
+                    "mean_probability": null,
+                    "n": 0,
+                    "upper": 0.4
+                  },
+                  {
+                    "event_frequency": null,
+                    "events": 0,
+                    "lower": 0.4,
+                    "mean_probability": null,
+                    "n": 0,
+                    "upper": 0.5
+                  },
+                  {
+                    "event_frequency": null,
+                    "events": 0,
+                    "lower": 0.5,
+                    "mean_probability": null,
+                    "n": 0,
+                    "upper": 0.6
+                  },
+                  {
+                    "event_frequency": null,
+                    "events": 0,
+                    "lower": 0.6,
+                    "mean_probability": null,
+                    "n": 0,
+                    "upper": 0.7
+                  },
+                  {
+                    "event_frequency": null,
+                    "events": 0,
+                    "lower": 0.7,
+                    "mean_probability": null,
+                    "n": 0,
+                    "upper": 0.8
+                  },
+                  {
+                    "event_frequency": null,
+                    "events": 0,
+                    "lower": 0.8,
+                    "mean_probability": null,
+                    "n": 0,
+                    "upper": 0.9
+                  },
+                  {
+                    "event_frequency": 0.5,
+                    "events": 18,
+                    "lower": 0.9,
+                    "mean_probability": 1.0,
+                    "n": 36,
+                    "upper": 1.0
+                  }
+                ],
+                "brier": 0.002853281273464484,
+                "bss_monthly": -0.09455592502135857,
+                "bss_raw": 0.0,
+                "ece": 0.0028532812734644837,
+                "reliability_penalty": 0.23831460877867422,
+                "resolution": 0.23545316299554175,
+                "roc_auc": 0.7361643944197844
+              }
+            },
+            "n_events": 38,
+            "n_samples": 13318,
+            "raw_hrrr_brier": 0.002853281273464484,
+            "status": "VERIFIED",
+            "threshold_mm": 50.8
+          },
+          {
+            "climatology_brier": 0.0005631397527062518,
+            "climatology_note": null,
+            "event_rate": 0.0006006907944135756,
+            "label": "3inch",
+            "mask_sha256": "ac6f826698a1a804528ce7083d1e8685e64a007755dfbe62eba960143e9ace54",
+            "models": {
+              "ann_operational": {
+                "bins": [
+                  {
+                    "event_frequency": 0.0005256439137943981,
+                    "events": 7,
+                    "lower": 0.0,
+                    "mean_probability": 8.584452940890711e-05,
+                    "n": 13317,
+                    "upper": 0.1
+                  },
+                  {
+                    "event_frequency": 1.0,
+                    "events": 1,
+                    "lower": 0.1,
+                    "mean_probability": 0.10511873612606101,
+                    "n": 1,
+                    "upper": 0.2
+                  },
+                  {
+                    "event_frequency": null,
+                    "events": 0,
+                    "lower": 0.2,
+                    "mean_probability": null,
+                    "n": 0,
+                    "upper": 0.3
+                  },
+                  {
+                    "event_frequency": null,
+                    "events": 0,
+                    "lower": 0.3,
+                    "mean_probability": null,
+                    "n": 0,
+                    "upper": 0.4
+                  },
+                  {
+                    "event_frequency": null,
+                    "events": 0,
+                    "lower": 0.4,
+                    "mean_probability": null,
+                    "n": 0,
+                    "upper": 0.5
+                  },
+                  {
+                    "event_frequency": null,
+                    "events": 0,
+                    "lower": 0.5,
+                    "mean_probability": null,
+                    "n": 0,
+                    "upper": 0.6
+                  },
+                  {
+                    "event_frequency": null,
+                    "events": 0,
+                    "lower": 0.6,
+                    "mean_probability": null,
+                    "n": 0,
+                    "upper": 0.7
+                  },
+                  {
+                    "event_frequency": null,
+                    "events": 0,
+                    "lower": 0.7,
+                    "mean_probability": null,
+                    "n": 0,
+                    "upper": 0.8
+                  },
+                  {
+                    "event_frequency": null,
+                    "events": 0,
+                    "lower": 0.8,
+                    "mean_probability": null,
+                    "n": 0,
+                    "upper": 0.9
+                  },
+                  {
+                    "event_frequency": null,
+                    "events": 0,
+                    "lower": 0.9,
+                    "mean_probability": null,
+                    "n": 0,
+                    "upper": 1.0
+                  }
+                ],
+                "brier": 0.0005648851591783834,
+                "bss_monthly": -0.0030994197510365584,
+                "bss_raw": -0.07473436427681568,
+                "ece": 0.000506959728618075,
+                "reliability_penalty": 0.10048389689713051,
+                "resolution": 0.12493429451077569,
+                "roc_auc": 0.9969947407963936
+              },
+              "cnn_csgd_24h_corrected_v1": {
+                "bins": [
+                  {
+                    "event_frequency": 0.0003755163349605708,
+                    "events": 5,
+                    "lower": 0.0,
+                    "mean_probability": 6.168858529745114e-05,
+                    "n": 13315,
+                    "upper": 0.1
+                  },
+                  {
+                    "event_frequency": 1.0,
+                    "events": 3,
+                    "lower": 0.1,
+                    "mean_probability": 0.1742040603772159,
+                    "n": 3,
+                    "upper": 0.2
+                  },
+                  {
+                    "event_frequency": null,
+                    "events": 0,
+                    "lower": 0.2,
+                    "mean_probability": null,
+                    "n": 0,
+                    "upper": 0.3
+                  },
+                  {
+                    "event_frequency": null,
+                    "events": 0,
+                    "lower": 0.3,
+                    "mean_probability": null,
+                    "n": 0,
+                    "upper": 0.4
+                  },
+                  {
+                    "event_frequency": null,
+                    "events": 0,
+                    "lower": 0.4,
+                    "mean_probability": null,
+                    "n": 0,
+                    "upper": 0.5
+                  },
+                  {
+                    "event_frequency": null,
+                    "events": 0,
+                    "lower": 0.5,
+                    "mean_probability": null,
+                    "n": 0,
+                    "upper": 0.6
+                  },
+                  {
+                    "event_frequency": null,
+                    "events": 0,
+                    "lower": 0.6,
+                    "mean_probability": null,
+                    "n": 0,
+                    "upper": 0.7
+                  },
+                  {
+                    "event_frequency": null,
+                    "events": 0,
+                    "lower": 0.7,
+                    "mean_probability": null,
+                    "n": 0,
+                    "upper": 0.8
+                  },
+                  {
+                    "event_frequency": null,
+                    "events": 0,
+                    "lower": 0.8,
+                    "mean_probability": null,
+                    "n": 0,
+                    "upper": 0.9
+                  },
+                  {
+                    "event_frequency": null,
+                    "events": 0,
+                    "lower": 0.9,
+                    "mean_probability": null,
+                    "n": 0,
+                    "upper": 1.0
+                  }
+                ],
+                "brier": 0.0005198265278228136,
+                "bss_monthly": 0.07691381166982092,
+                "bss_raw": 0.010992900350824009,
+                "ece": 0.0004997750642463426,
+                "reliability_penalty": 0.25604482470680573,
+                "resolution": 0.3748591813743897,
+                "roc_auc": 0.9973422238918107
+              },
+              "gnn_operational": {
+                "bins": [
+                  {
+                    "event_frequency": 0.0005256439137943981,
+                    "events": 7,
+                    "lower": 0.0,
+                    "mean_probability": 6.38073128985209e-05,
+                    "n": 13317,
+                    "upper": 0.1
+                  },
+                  {
+                    "event_frequency": 1.0,
+                    "events": 1,
+                    "lower": 0.1,
+                    "mean_probability": 0.10229530249988181,
+                    "n": 1,
+                    "upper": 0.2
+                  },
+                  {
+                    "event_frequency": null,
+                    "events": 0,
+                    "lower": 0.2,
+                    "mean_probability": null,
+                    "n": 0,
+                    "upper": 0.3
+                  },
+                  {
+                    "event_frequency": null,
+                    "events": 0,
+                    "lower": 0.3,
+                    "mean_probability": null,
+                    "n": 0,
+                    "upper": 0.4
+                  },
+                  {
+                    "event_frequency": null,
+                    "events": 0,
+                    "lower": 0.4,
+                    "mean_probability": null,
+                    "n": 0,
+                    "upper": 0.5
+                  },
+                  {
+                    "event_frequency": null,
+                    "events": 0,
+                    "lower": 0.5,
+                    "mean_probability": null,
+                    "n": 0,
+                    "upper": 0.6
+                  },
+                  {
+                    "event_frequency": null,
+                    "events": 0,
+                    "lower": 0.6,
+                    "mean_probability": null,
+                    "n": 0,
+                    "upper": 0.7
+                  },
+                  {
+                    "event_frequency": null,
+                    "events": 0,
+                    "lower": 0.7,
+                    "mean_probability": null,
+                    "n": 0,
+                    "upper": 0.8
+                  },
+                  {
+                    "event_frequency": null,
+                    "events": 0,
+                    "lower": 0.8,
+                    "mean_probability": null,
+                    "n": 0,
+                    "upper": 0.9
+                  },
+                  {
+                    "event_frequency": null,
+                    "events": 0,
+                    "lower": 0.9,
+                    "mean_probability": null,
+                    "n": 0,
+                    "upper": 1.0
+                  }
+                ],
+                "brier": 0.0005723676902286301,
+                "bss_monthly": -0.016386585173630674,
+                "bss_raw": -0.0889704140664136,
+                "ece": 0.00052920729175781,
+                "reliability_penalty": 0.10115002831666314,
+                "resolution": 0.12493429451077569,
+                "roc_auc": 0.9970698722764839
+              },
+              "raw_hrrr": {
+                "bins": [
+                  {
+                    "event_frequency": 0.00045061960195268494,
+                    "events": 6,
+                    "lower": 0.0,
+                    "mean_probability": 0.0,
+                    "n": 13315,
+                    "upper": 0.1
+                  },
+                  {
+                    "event_frequency": null,
+                    "events": 0,
+                    "lower": 0.1,
+                    "mean_probability": null,
+                    "n": 0,
+                    "upper": 0.2
+                  },
+                  {
+                    "event_frequency": null,
+                    "events": 0,
+                    "lower": 0.2,
+                    "mean_probability": null,
+                    "n": 0,
+                    "upper": 0.3
+                  },
+                  {
+                    "event_frequency": null,
+                    "events": 0,
+                    "lower": 0.3,
+                    "mean_probability": null,
+                    "n": 0,
+                    "upper": 0.4
+                  },
+                  {
+                    "event_frequency": null,
+                    "events": 0,
+                    "lower": 0.4,
+                    "mean_probability": null,
+                    "n": 0,
+                    "upper": 0.5
+                  },
+                  {
+                    "event_frequency": null,
+                    "events": 0,
+                    "lower": 0.5,
+                    "mean_probability": null,
+                    "n": 0,
+                    "upper": 0.6
+                  },
+                  {
+                    "event_frequency": null,
+                    "events": 0,
+                    "lower": 0.6,
+                    "mean_probability": null,
+                    "n": 0,
+                    "upper": 0.7
+                  },
+                  {
+                    "event_frequency": null,
+                    "events": 0,
+                    "lower": 0.7,
+                    "mean_probability": null,
+                    "n": 0,
+                    "upper": 0.8
+                  },
+                  {
+                    "event_frequency": null,
+                    "events": 0,
+                    "lower": 0.8,
+                    "mean_probability": null,
+                    "n": 0,
+                    "upper": 0.9
+                  },
+                  {
+                    "event_frequency": 0.6666666666666666,
+                    "events": 2,
+                    "lower": 0.9,
+                    "mean_probability": 1.0,
+                    "n": 3,
+                    "upper": 1.0
+                  }
+                ],
+                "brier": 0.0005256044451118786,
+                "bss_monthly": 0.06665362800972874,
+                "bss_raw": 0.0,
+                "ece": 0.0005256044451118787,
+                "reliability_penalty": 0.04202987832913382,
+                "resolution": 0.16650395796850265,
+                "roc_auc": 0.6249624342599549
+              }
+            },
+            "n_events": 8,
+            "n_samples": 13318,
+            "raw_hrrr_brier": 0.0005256044451118786,
+            "status": "VERIFIED",
+            "threshold_mm": 76.2
+          },
+          {
+            "climatology_brier": 6.237119801237112e-07,
+            "climatology_note": null,
+            "event_rate": 0.0,
+            "label": "5inch",
+            "mask_sha256": "ac6f826698a1a804528ce7083d1e8685e64a007755dfbe62eba960143e9ace54",
+            "models": {
+              "ann_operational": {
+                "bins": [
+                  {
+                    "event_frequency": 0.0,
+                    "events": 0,
+                    "lower": 0.0,
+                    "mean_probability": 1.0955820930636322e-06,
+                    "n": 13318,
+                    "upper": 0.1
+                  },
+                  {
+                    "event_frequency": null,
+                    "events": 0,
+                    "lower": 0.1,
+                    "mean_probability": null,
+                    "n": 0,
+                    "upper": 0.2
+                  },
+                  {
+                    "event_frequency": null,
+                    "events": 0,
+                    "lower": 0.2,
+                    "mean_probability": null,
+                    "n": 0,
+                    "upper": 0.3
+                  },
+                  {
+                    "event_frequency": null,
+                    "events": 0,
+                    "lower": 0.3,
+                    "mean_probability": null,
+                    "n": 0,
+                    "upper": 0.4
+                  },
+                  {
+                    "event_frequency": null,
+                    "events": 0,
+                    "lower": 0.4,
+                    "mean_probability": null,
+                    "n": 0,
+                    "upper": 0.5
+                  },
+                  {
+                    "event_frequency": null,
+                    "events": 0,
+                    "lower": 0.5,
+                    "mean_probability": null,
+                    "n": 0,
+                    "upper": 0.6
+                  },
+                  {
+                    "event_frequency": null,
+                    "events": 0,
+                    "lower": 0.6,
+                    "mean_probability": null,
+                    "n": 0,
+                    "upper": 0.7
+                  },
+                  {
+                    "event_frequency": null,
+                    "events": 0,
+                    "lower": 0.7,
+                    "mean_probability": null,
+                    "n": 0,
+                    "upper": 0.8
+                  },
+                  {
+                    "event_frequency": null,
+                    "events": 0,
+                    "lower": 0.8,
+                    "mean_probability": null,
+                    "n": 0,
+                    "upper": 0.9
+                  },
+                  {
+                    "event_frequency": null,
+                    "events": 0,
+                    "lower": 0.9,
+                    "mean_probability": null,
+                    "n": 0,
+                    "upper": 1.0
+                  }
+                ],
+                "brier": 4.818826858260337e-10,
+                "bss_monthly": 0.9992273954947435,
+                "bss_raw": null,
+                "ece": 1.0955820930636322e-06,
+                "reliability_penalty": null,
+                "resolution": null,
+                "roc_auc": null
+              },
+              "cnn_csgd_24h_corrected_v1": {
+                "bins": [
+                  {
+                    "event_frequency": 0.0,
+                    "events": 0,
+                    "lower": 0.0,
+                    "mean_probability": 7.841546597411567e-07,
+                    "n": 13318,
+                    "upper": 0.1
+                  },
+                  {
+                    "event_frequency": null,
+                    "events": 0,
+                    "lower": 0.1,
+                    "mean_probability": null,
+                    "n": 0,
+                    "upper": 0.2
+                  },
+                  {
+                    "event_frequency": null,
+                    "events": 0,
+                    "lower": 0.2,
+                    "mean_probability": null,
+                    "n": 0,
+                    "upper": 0.3
+                  },
+                  {
+                    "event_frequency": null,
+                    "events": 0,
+                    "lower": 0.3,
+                    "mean_probability": null,
+                    "n": 0,
+                    "upper": 0.4
+                  },
+                  {
+                    "event_frequency": null,
+                    "events": 0,
+                    "lower": 0.4,
+                    "mean_probability": null,
+                    "n": 0,
+                    "upper": 0.5
+                  },
+                  {
+                    "event_frequency": null,
+                    "events": 0,
+                    "lower": 0.5,
+                    "mean_probability": null,
+                    "n": 0,
+                    "upper": 0.6
+                  },
+                  {
+                    "event_frequency": null,
+                    "events": 0,
+                    "lower": 0.6,
+                    "mean_probability": null,
+                    "n": 0,
+                    "upper": 0.7
+                  },
+                  {
+                    "event_frequency": null,
+                    "events": 0,
+                    "lower": 0.7,
+                    "mean_probability": null,
+                    "n": 0,
+                    "upper": 0.8
+                  },
+                  {
+                    "event_frequency": null,
+                    "events": 0,
+                    "lower": 0.8,
+                    "mean_probability": null,
+                    "n": 0,
+                    "upper": 0.9
+                  },
+                  {
+                    "event_frequency": null,
+                    "events": 0,
+                    "lower": 0.9,
+                    "mean_probability": null,
+                    "n": 0,
+                    "upper": 1.0
+                  }
+                ],
+                "brier": 8.301349335776264e-10,
+                "bss_monthly": 0.9986690412241032,
+                "bss_raw": null,
+                "ece": 7.841546597411567e-07,
+                "reliability_penalty": null,
+                "resolution": null,
+                "roc_auc": null
+              },
+              "gnn_operational": {
+                "bins": [
+                  {
+                    "event_frequency": 0.0,
+                    "events": 0,
+                    "lower": 0.0,
+                    "mean_probability": 7.196487557872332e-07,
+                    "n": 13318,
+                    "upper": 0.1
+                  },
+                  {
+                    "event_frequency": null,
+                    "events": 0,
+                    "lower": 0.1,
+                    "mean_probability": null,
+                    "n": 0,
+                    "upper": 0.2
+                  },
+                  {
+                    "event_frequency": null,
+                    "events": 0,
+                    "lower": 0.2,
+                    "mean_probability": null,
+                    "n": 0,
+                    "upper": 0.3
+                  },
+                  {
+                    "event_frequency": null,
+                    "events": 0,
+                    "lower": 0.3,
+                    "mean_probability": null,
+                    "n": 0,
+                    "upper": 0.4
+                  },
+                  {
+                    "event_frequency": null,
+                    "events": 0,
+                    "lower": 0.4,
+                    "mean_probability": null,
+                    "n": 0,
+                    "upper": 0.5
+                  },
+                  {
+                    "event_frequency": null,
+                    "events": 0,
+                    "lower": 0.5,
+                    "mean_probability": null,
+                    "n": 0,
+                    "upper": 0.6
+                  },
+                  {
+                    "event_frequency": null,
+                    "events": 0,
+                    "lower": 0.6,
+                    "mean_probability": null,
+                    "n": 0,
+                    "upper": 0.7
+                  },
+                  {
+                    "event_frequency": null,
+                    "events": 0,
+                    "lower": 0.7,
+                    "mean_probability": null,
+                    "n": 0,
+                    "upper": 0.8
+                  },
+                  {
+                    "event_frequency": null,
+                    "events": 0,
+                    "lower": 0.8,
+                    "mean_probability": null,
+                    "n": 0,
+                    "upper": 0.9
+                  },
+                  {
+                    "event_frequency": null,
+                    "events": 0,
+                    "lower": 0.9,
+                    "mean_probability": null,
+                    "n": 0,
+                    "upper": 1.0
+                  }
+                ],
+                "brier": 2.101209108649702e-10,
+                "bss_monthly": 0.9996631122736759,
+                "bss_raw": null,
+                "ece": 7.196487557872332e-07,
+                "reliability_penalty": null,
+                "resolution": null,
+                "roc_auc": null
+              },
+              "raw_hrrr": {
+                "bins": [
+                  {
+                    "event_frequency": 0.0,
+                    "events": 0,
+                    "lower": 0.0,
+                    "mean_probability": 0.0,
+                    "n": 13318,
+                    "upper": 0.1
+                  },
+                  {
+                    "event_frequency": null,
+                    "events": 0,
+                    "lower": 0.1,
+                    "mean_probability": null,
+                    "n": 0,
+                    "upper": 0.2
+                  },
+                  {
+                    "event_frequency": null,
+                    "events": 0,
+                    "lower": 0.2,
+                    "mean_probability": null,
+                    "n": 0,
+                    "upper": 0.3
+                  },
+                  {
+                    "event_frequency": null,
+                    "events": 0,
+                    "lower": 0.3,
+                    "mean_probability": null,
+                    "n": 0,
+                    "upper": 0.4
+                  },
+                  {
+                    "event_frequency": null,
+                    "events": 0,
+                    "lower": 0.4,
+                    "mean_probability": null,
+                    "n": 0,
+                    "upper": 0.5
+                  },
+                  {
+                    "event_frequency": null,
+                    "events": 0,
+                    "lower": 0.5,
+                    "mean_probability": null,
+                    "n": 0,
+                    "upper": 0.6
+                  },
+                  {
+                    "event_frequency": null,
+                    "events": 0,
+                    "lower": 0.6,
+                    "mean_probability": null,
+                    "n": 0,
+                    "upper": 0.7
+                  },
+                  {
+                    "event_frequency": null,
+                    "events": 0,
+                    "lower": 0.7,
+                    "mean_probability": null,
+                    "n": 0,
+                    "upper": 0.8
+                  },
+                  {
+                    "event_frequency": null,
+                    "events": 0,
+                    "lower": 0.8,
+                    "mean_probability": null,
+                    "n": 0,
+                    "upper": 0.9
+                  },
+                  {
+                    "event_frequency": null,
+                    "events": 0,
+                    "lower": 0.9,
+                    "mean_probability": null,
+                    "n": 0,
+                    "upper": 1.0
+                  }
+                ],
+                "brier": 0.0,
+                "bss_monthly": 1.0,
+                "bss_raw": null,
+                "ece": 0.0,
+                "reliability_penalty": null,
+                "resolution": null,
+                "roc_auc": null
+              }
+            },
+            "n_events": 0,
+            "n_samples": 13318,
+            "raw_hrrr_brier": 0.0,
+            "status": "VERIFIED",
+            "threshold_mm": 127.0
+          }
+        ]
+      },
       "source_forecasts": {
         "ann_operational": {
           "sha256": "f0bc4e9441a2283edd6de17b50818ea878047ec7ae75158c8f1e9f90c5168039"
@@ -57,7 +2016,7 @@
         }
       },
       "start_hour": 0,
-      "status": "WAITING",
+      "status": "VERIFIED",
       "valid_end_utc": "2026-12-01T12:00:00Z",
       "valid_start_utc": "2026-11-30T12:00:00Z"
     },
